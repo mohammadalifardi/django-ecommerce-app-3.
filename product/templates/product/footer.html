@@ -1,0 +1,146 @@
+{% load static %}
+{% block content %}
+<footer cter">
+
+    <div class="container">
+
+        <div>
+            <h3>My Shop</h3>
+            <p>Your trusted online store.</p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+
+            <p>
+                <a href="{% url 'home' %}">Home</a>
+            </p>
+
+            <p>
+                <a href="{% url 'cart' %}">🛒 Cart</a>
+            </p>
+
+            {% if user.is_authenticated %}
+                <p>
+                    <a href="{% url 'my_orders' %}">
+                        📦 My Orders
+                    </a>
+                </p>
+            {% endif %}
+        </div>
+
+        <div>
+            <h4>Account</h4>
+
+            {% if user.is_authenticated %}
+
+                <p>
+                    <a href="{% url 'user_logout' %}">
+                        Logout
+                    </a>
+                </p>
+
+            {% else %}
+
+                <p>
+                    <a href="{% url 'user_login' %}">
+                        Login
+                    </a>
+                </p>
+
+                <p>
+                    <a href="{% url 'register' %}">
+                        Register
+                    </a>
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+      <!-- Account -->
+
+        <div class="footer-column">
+
+            <h4>
+                Account
+            </h4>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'user_logout' %}">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'user_login' %}">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}">
+                    <i class="bi bi-person-plus"></i>
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Information -->
+
+        <div class="footer-column">
+
+            <h4>
+                Information
+            </h4>
+
+            <p>
+                <i class="bi bi-shield-check"></i>
+                Secure Shopping
+            </p>
+
+            <p>
+                <i class="bi bi-lightning-charge"></i>
+                Fast Service
+            </p>
+
+            <p>
+                <i class="bi bi-headset"></i>
+                Customer Support
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bottom -->
+
+    <div class="shop-footer-bottom">
+
+        <p>
+            &copy; 2026 My Shop.
+            All rights reserved.
+        </p>
+
+        <p>
+            Built with Django
+            <i class="bi bi-heart-fill"></i>
+        </p>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            &copy; 2026 My Shop. All rights reserved.
+        </p>
+    </div>
+
+</footer>
+{% endblock%}

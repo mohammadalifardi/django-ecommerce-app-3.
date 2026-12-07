@@ -1,0 +1,167 @@
+{% extends "product/base.html" %}
+
+{% block title %}
+    Order #{{ order.id }}
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container order-detail-page">
+
+
+    <h1>
+        Order #{{ order.id }}
+    </h1>
+
+
+
+    <div class="order-info">
+
+        <h2>
+            Order Information
+        </h2>
+
+        <p>
+            <strong>Order ID:</strong>
+            #{{ order.id }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+
+            <span class="order-status status-{{ order.status }}">
+                {{ order.get_status_display }}
+            </span>
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            {{ order.created_at|date:"F d, Y H:i" }}
+        </p>
+
+    </div>
+
+
+
+    <div class="customer-info">
+
+        <h2>
+            Customer Information
+        </h2>
+
+        <p>
+            <strong>Name:</strong>
+            {{ order.first_name }}
+            {{ order.last_name }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ order.email }}
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            {{ order.address }}
+        </p>
+
+        <p>
+            <strong>City:</strong>
+            {{ order.city }}
+        </p>
+
+        <p>
+            <strong>Postal Code:</strong>
+            {{ order.postal_code }}
+        </p>
+
+    </div>
+
+
+
+    <div class="order-items">
+
+        <h2>
+            Order Items
+        </h2>
+
+
+        {% for item in order_items %}
+
+            <div class="order-item">
+
+
+
+                <div class="order-item-info">
+
+                    <h3>
+                        {{ item.product.name }}
+                    </h3>
+
+                    <p>
+                        Price:
+                        ${{ item.price }}
+                    </p>
+
+                </div>
+
+
+
+                <div class="order-item-quantity">
+
+                    <p>
+                        Quantity:
+                        {{ item.quantity }}
+                    </p>
+
+                </div>
+
+
+                <div class="order-item-total">
+
+                    <p>
+                        Subtotal:
+                        ${{ item.get_total }}
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        {% empty %}
+
+            <p>
+                No items found for this order.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+
+    <div class="order-total">
+
+        <h2>
+            Total:
+            ${{ order.total_price }}
+        </h2>
+
+    </div>
+
+
+
+    <a
+        href="{% url 'my_orders' %}"
+        class="btn"
+    >
+        Back to My Orders
+    </a>
+
+
+</div>
+
+{% endblock %}

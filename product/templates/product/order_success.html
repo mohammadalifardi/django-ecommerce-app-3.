@@ -1,0 +1,27 @@
+{% extends "product/base.html" %}
+
+{% block content %}
+
+<h1>Order Successful!</h1>
+
+<p>Thank you for your order.</p>
+
+<p>
+    Order Number: #{{ order.id }}
+</p>
+
+<p>
+    Total: {{ order.total_price }}
+</p>
+
+<p>
+    Status: {{ order.get_status_display }}
+</p>
+
+<br>
+
+<a href="{% url 'home' %}" class = "btn btn-dark">
+    <button type="button"class = "btn btn-dark">Continue Shopping</button>
+</a>
+
+{% endblock %}

@@ -1,0 +1,136 @@
+
+{% extends "product/base.html" %}
+
+{% block title %}
+Create Account
+{% endblock %}
+
+{% block content %}
+
+<section>
+
+    <h1>
+        Create Account
+    </h1>
+
+    <p>
+        Create your account to continue.
+    </p>
+
+
+    {% if error %}
+
+        <p>
+            {{ error }}
+        </p>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <div>
+
+            <label for="username">
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                required
+            >
+
+        </div>
+
+
+        <br>
+
+
+        <div>
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+        </div>
+
+
+        <br>
+
+
+        <div>
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+        </div>
+
+
+        <br>
+
+
+        <div>
+
+            <label for="password2">
+                Confirm Password
+            </label>
+
+            <input
+                type="password"
+                id="password2"
+                name="password2"
+                placeholder="Confirm your password"
+                required
+            >
+
+        </div>
+
+
+        <br>
+
+
+        <button type="submit"
+        class ="btn btn_dark">
+            Create Account
+        </button>
+
+    </form>
+
+
+    <p>
+
+        Already have an account?
+
+        <a href="/user_login/"
+        class = "btn btn_dark">
+            user_login
+        </a>
+
+    </p>
+
+</section>
+
+{% endblock %}

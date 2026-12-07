@@ -1,0 +1,80 @@
+
+{% extends "product/base.html" %}
+
+{% block title %}
+{{ product.name }}
+{% endblock %}
+
+{% block content %}
+
+<section>
+
+    <h1>
+        {{ product.name }}
+    </h1>
+
+
+    {% if product.image %}
+
+        <div>
+
+            <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+                width="400"
+            >
+
+        </div>
+
+    {% endif %}
+
+
+    <div>
+
+        <h2>
+            ${{ product.price|floatformat:2 }}
+        </h2>
+
+
+        {% if product.description %}
+
+            <p>
+                {{ product.description }}
+            </p>
+
+        {% else %}
+
+            <p>
+                No description available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div>
+
+        <a href="/cart/add/{{ product.id }}/"
+        class = "btn btn-dark">
+            Add to Cart
+        </a>
+
+    </div>
+
+
+    <br>
+
+
+    <div>
+
+        <a href="/"
+        class = "btn btn-dark">
+            ← Continue Shopping
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

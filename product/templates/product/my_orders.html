@@ -1,0 +1,51 @@
+{% extends "product/base.html" %}
+
+{% block title %}
+    My Orders
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <h1>My Orders</h1>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <h2>
+                    <a href="{% url 'order_detail' order.id %}"
+                    class = "btn btn_dark">
+                        Order #{{ order.id }}
+                    </a>
+                </h2>
+
+                <p>
+                    Date:
+                    {{ order.created_at }}
+                </p>
+
+                <p>
+                    Total:
+                    ${{ order.total }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            You don't have any orders yet.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

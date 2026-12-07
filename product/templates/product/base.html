@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% include "product/header.html" %}
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="site-header">
+        {% include "product/navbar.html" %}
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% include "product/footer.html" %}
+
+    <!-- Page-specific JavaScript -->
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+
+</html>
